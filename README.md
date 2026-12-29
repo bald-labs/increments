@@ -7,7 +7,7 @@ Hold, wait for the gold, let go. The crowd throws coins; spend them on increasin
 
 ## Run it
 
-Needs Node 22 or newer.
+Needs Node 22.12 or newer.
 
 ```bash
 npm ci
