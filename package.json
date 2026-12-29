@@ -1,0 +1,27 @@
+{
+  "name": "pull-the-sword",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/grenze": "6.0.1",
+    "@fontsource/grenze-gotisch": "6.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}
