@@ -20,7 +20,7 @@ export interface UpgradeDef {
 export const TARGET_INCHES: Record<Act, number> = { 1: 12 * 12, 2: 300 * 12 };
 
 export const TUNING = {
-  basePower: { 1: 0.56, 2: 1.6 } as Record<Act, number>,
+  basePower: { 1: 0.56, 2: 1.5 } as Record<Act, number>,
   baseCoins: { 1: 1.8, 2: 9.5 } as Record<Act, number>,
   coinPowerExponent: 0.5,
   baseBack: 6,
@@ -32,7 +32,7 @@ export const TUNING = {
   zoneShrinkPerHeave: 0.005,
   perfectShare: 0.34,
   recoil: 0.32,
-  syncMultiplier: 2.5,
+  syncMultiplier: 3,
   hypeKept: 0.45,
   hypeDecayPerSecond: 0.018,
 };
@@ -83,7 +83,7 @@ export const UPGRADES: Record<UpgradeId, UpgradeDef> = {
     ],
   },
   butter: {
-    id: 'butter', act: 2, costs: [90, 700, 3600],
+    id: 'butter', act: 2, costs: [90, 650, 2600],
     tiers: [
       { name: 'Royal Butter', does: 'Blade slides 60% further', quip: 'Salted. We are not animals.' },
       { name: 'Butter Moat', does: 'Another 60% further', quip: 'The siege will be delicious.' },
@@ -91,7 +91,7 @@ export const UPGRADES: Record<UpgradeId, UpgradeDef> = {
     ],
   },
   ale: {
-    id: 'ale', act: 2, costs: [120, 700, 3000],
+    id: 'ale', act: 2, costs: [120, 650, 2300],
     tiers: [
       { name: "Monk's Suspicious Ale", does: '+2 heaves before your back goes', quip: 'You can no longer feel your spine. Good.' },
       { name: "Abbot's Private Ale", does: '+2 more heaves', quip: 'The label just says "SORRY".' },
@@ -99,7 +99,7 @@ export const UPGRADES: Record<UpgradeId, UpgradeDef> = {
     ],
   },
   oxen: {
-    id: 'oxen', act: 2, costs: [160, 900, 4000],
+    id: 'oxen', act: 2, costs: [160, 800, 2900],
     tiers: [
       { name: 'Team of Oxen', does: 'Haul the whole time you hold', quip: 'Kevin has unionised.' },
       { name: 'More Oxen', does: 'Haul harder', quip: 'They voted. You are the ox now.' },
@@ -107,7 +107,7 @@ export const UPGRADES: Record<UpgradeId, UpgradeDef> = {
     ],
   },
   wizard: {
-    id: 'wizard', act: 2, costs: [230, 1200, 4600],
+    id: 'wizard', act: 2, costs: [230, 1050, 3200],
     tiers: [
       { name: 'Gary, Court Wizard', does: 'Every 3rd good pull, he floats the blade', quip: 'He bought the licence. From himself.' },
       { name: 'Taller Hat', does: 'Floats it longer and faster', quip: 'All the power is in the hat.' },
@@ -115,15 +115,15 @@ export const UPGRADES: Record<UpgradeId, UpgradeDef> = {
     ],
   },
   nobles: {
-    id: 'nobles', act: 2, costs: [180, 950, 3400],
+    id: 'nobles', act: 2, costs: [180, 850, 2500],
     tiers: [
       { name: 'Bored Nobles', does: '+60% coins, frenzy builds faster', quip: 'They heard someone might get hurt.' },
-      { name: 'Bishop & Friends', does: '+60% coins, frenzy builds faster', quip: 'He is betting against you.' },
       { name: 'The Actual King', does: '+60% coins, frenzy builds faster', quip: 'He wants his letter opener back.' },
+      { name: 'Two Bishops', does: '+60% coins, frenzy builds faster', quip: 'They are betting against you.' },
     ],
   },
   treb: {
-    id: 'treb', act: 2, costs: [450, 1900, 6000],
+    id: 'treb', act: 2, costs: [450, 1600, 4200],
     tiers: [
       { name: 'Trebuchet', does: 'Loads every 4 heaves. Hit the gold to launch!', quip: 'Miss and it throws the cow.' },
       { name: 'Bigger Trebuchet', does: 'Far bigger launches', quip: 'The cow has requested a helmet.' },
@@ -131,7 +131,7 @@ export const UPGRADES: Record<UpgradeId, UpgradeDef> = {
     ],
   },
   dragon: {
-    id: 'dragon', act: 2, costs: [900, 3000, 7500],
+    id: 'dragon', act: 2, costs: [850, 2500, 5000],
     tiers: [
       { name: 'Confused Dragon', does: 'Adds a risky FIRE zone: huge crit pulls', quip: 'Believes you are its mother.' },
       { name: 'Dragon, Fed', does: 'Bigger fire, bigger crits', quip: 'We are short two bishops.' },

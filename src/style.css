@@ -102,8 +102,9 @@ dd { margin: 0; font-weight: 600; text-align: right; }
 .scroll h2 { font-size: 2.6em; color: var(--red); } .scroll p { font-size: 1.35em; }
 .scroll .dare { font-style: italic; color: #6b4a36; font-size: 1.15em; }
 .scroll .go { margin-top: 0.3em; }
-.notice { position: absolute; top: 22%; left: 50%; transform: translateX(-50%); background: var(--vellum); border: 3px solid var(--ink); padding: 0.6em 1em; font-size: 1.2em; font-weight: 600; }
+.notice { position: absolute; bottom: 14%; left: 50%; transform: translateX(-50%); background: var(--vellum); border: 3px solid var(--ink); padding: 0.6em 1em; font-size: 1.2em; font-weight: 600; }
 .debug { position: absolute; left: var(--edge); bottom: calc(var(--edge) + 48px); max-width: 62vw; max-height: 34vh; overflow: auto; background: #1d1410ee; color: #f3e6c8; font: 12px/1.45 ui-monospace, monospace; padding: 10px; user-select: text; }
 .debug button { font: inherit; background: #4a382d; color: inherit; border: 1px solid #a98; margin: 4px 4px 4px 0; } .debug pre { margin: 4px 0 0; white-space: pre-wrap; }
 .calm .side, .calm .purse.bump { animation: none; }
 @media (max-height: 640px) { .what em { display: none; } }
+@media (max-width: 1100px) { .open .length { left: calc(var(--edge) + 14px); top: calc(var(--edge) + 9.4em); } }

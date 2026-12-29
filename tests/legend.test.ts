@@ -20,8 +20,9 @@ describe('share links', () => {
   });
 
   it('survive being a URL, and stay short enough to paste', () => {
-    const url = legendUrl(legend, 'https://example.com/play/#old');
+    const url = legendUrl(legend, 'https://example.com/play/?debug#old');
     expect(url.length).toBeLessThan(160);
+    expect(new URL(url).search).toBe('');
     expect(new URL(url).pathname).toBe('/play/');
     expect(decodeLegend(legendTokenFromHash(new URL(url).hash)!)).toEqual(legend);
     expect(legendTokenFromHash('#something')).toBeNull();

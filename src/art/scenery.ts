@@ -277,7 +277,7 @@ export function royalBox(c: Ctx, x: number, y: number, level: number, t: number,
   poly(c, [[-124, 40], [-100, 0], [100, 0], [124, 40]], { fill: C.ochre, w: 3.4 });
   for (let i = 0; i < 8; i++) { const x0 = -118 + i * 29.5; poly(c, [[x0, -170], [x0 + 29.5, -170], [x0 + 29.5, -140], [x0 + 14.7, -126], [x0, -140]], { fill: i % 2 ? C.gold : C.red, w: 3 }); }
   limb(c, [[-112, 0], [-112, -146]], 7, C.gold, 2.8); limb(c, [[112, 0], [112, -146]], 7, C.gold, 2.8);
-  if (level >= 3) king(c, 0, 4, t, wow);
+  if (level >= 2) king(c, 0, 4, t, wow);
   return () => {
     poly(c, [[-120, 4], [-120, -34], [120, -34], [120, 4]], { fill: C.red, w: 3.6 });
     for (let i = 0; i < 5; i++) star(c, -88 + i * 44, -15, 9, C.gold);

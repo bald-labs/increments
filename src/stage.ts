@@ -150,7 +150,11 @@ export class Stage {
     const p = near.length ? pick(near) : this.people[0];
     if (p) this.say(pick(lines), clamp(p.x, -edge, edge), p.y - 150, dur);
   }
-  private pop(text: string, x: number, y: number, size: number, col: string, dur = 1.1) { this.pops.push({ text, x, y, t: 0, dur, size, col, rot: (Math.random() - 0.5) * 0.14 }); if (this.pops.length > 6) this.pops.shift(); }
+  private pop(text: string, x: number, y: number, size: number, col: string, dur = 1.1) {
+    if (this.legendMode) { if (text.startsWith('HOT!')) return; y = Math.max(y, -330); if (x < 0) x -= 170; }
+    this.pops = this.pops.filter((p) => Math.abs(p.x - x) > 190 || Math.abs(p.y - y) > 75);
+    this.pops.push({ text, x, y, t: 0, dur, size, col, rot: (Math.random() - 0.5) * 0.14 });
+  }
   private bit(kind: Bit['kind'], x: number, y: number, vx: number, vy: number, life: number, r: number, col: string) {
     if (this.bits.length >= MAX_BITS) this.bits.shift();
     this.bits.push({ kind, x, y, vx, vy, life, max: life, r, rot: Math.random() * TAU, vr: (Math.random() - 0.5) * 14, col, rest: false, home: 0 });
@@ -408,7 +412,7 @@ export class Stage {
     for (const q of this.bubbles) q.t += dt; this.bubbles = this.bubbles.filter((q) => q.t < q.dur);
     this.purse = lerp(this.purse, state.coins, clamp(dt * 9)); if (Math.abs(this.purse - state.coins) < 0.6) this.purse = state.coins;
     this.onPurse(Math.round(this.purse));
-    if (state.stats.heaves > 2 || this.legendMode) this.titleT = Math.min(1, this.titleT + dt * 1.4);
+    if (state.stats.heaves > 0 || this.legendMode) this.titleT = Math.min(1, this.titleT + dt * 2.2);
     this.snd.band = { piper: game.level('piper'), hype: state.phase === 'heave' ? state.hype : 0.1, playing: state.phase === 'heave' || state.phase === 'shop', act: state.act };
   }
 
@@ -456,7 +460,7 @@ export class Stage {
     if (lv('nobles')) {
       const [, dy] = this.entrance('nobles', 0, -300);
       const rail = royalBox(c, 600, -226 + dy, lv('nobles'), this.t, wow);
-      const who: [number, number][] = [[-76, 13], [76, 3], ...(lv('nobles') > 1 ? [[-38, 11], [40, 7]] as [number, number][] : [])];
+      const who: [number, number][] = [[-76, 13], [76, 3], ...(lv('nobles') > 2 ? [[-38, 11], [40, 7]] as [number, number][] : [])];
       for (const [x, v] of who) this.art.draw(c, x, 38 - (wow > 0.5 ? Math.abs(Math.sin(this.t * 9 + x)) * 9 : 0), v, wow > 0.4 ? 2 : this.strain > 0.6 ? 1 : 0, true, true, 0.86, 0);
       rail();
     }
@@ -552,7 +556,7 @@ export class Stage {
     if (this.freed) this.drawFreed(c, this.freed.t);
     if (this.fire > 0.08 && dragonMouth) this.breath(c, dragonMouth, [10, STONE_TOP - 150]);
     if (this.heraldX !== null) herald(c, this.heraldX, 34 - (this.heraldX > 331 ? Math.abs(Math.sin(this.t * 11)) * 9 : 0), this.t, this.heraldTalk);
-    if (this.legendMode) herald(c, 330, 40, this.t, 1);
+    if (this.legendMode) herald(c, 236, -4, this.t, 1);
 
     this.drawBits(c, true);
     this.drawCrowd(c, scale, gx, gy);
@@ -561,7 +565,7 @@ export class Stage {
       const a = p.t / p.dur; const s = a < 0.12 ? lerp(0.4, 1.18, a / 0.12) : a < 0.22 ? lerp(1.18, 1, (a - 0.12) / 0.1) : 1;
       c.save(); c.globalAlpha = a > 0.75 ? (1 - a) * 4 : 1; c.translate(p.x, p.y - a * 46); c.rotate(p.rot); c.scale(s, s); inkText(c, p.text, 0, 0, p.size, p.col, p.size * 0.18); c.restore();
     }
-    for (const b of this.bubbles) banderole(c, b.x, b.y, b.text, Math.min(1, b.t * 7, (b.dur - b.t) * 7), b.size, b.x > 0 ? -1 : 1);
+    for (const b of this.bubbles) { const lim = (W / 2 - this.panX) / scale - 60 - b.text.length * b.size * 0.21; banderole(c, clamp(b.x, -lim, lim), b.y, b.text, Math.min(1, b.t * 7, (b.dur - b.t) * 7), b.size, b.x > 0 ? -1 : 1); }
     if (!this.legendMode) this.coach(c);
     c.restore();
 

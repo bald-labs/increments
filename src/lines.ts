@@ -31,7 +31,7 @@ export const ARRIVE: Record<UpgradeId, string[]> = {
   wizard: ['Fully licensed!', 'Behold: taller.', 'The hat has a hat!'],
   treb: ['The cow is fine.', 'The cow is concerned.', 'WHY.'],
   dragon: ['Mama?', 'Burp.', 'I feel seen.'],
-  nobles: ['How quaint. Pull.', 'Bless this mess.', 'Is that MY sword?'],
+  nobles: ['How quaint. Pull.', 'Is that MY sword?', 'Bless this mess.'],
 };
 
 export const pick = <T,>(a: readonly T[]): T => a[Math.floor(Math.random() * a.length)];

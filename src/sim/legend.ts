@@ -113,7 +113,7 @@ export function decodeLegend(token: string): Legend | null {
   };
 }
 
-export const legendUrl = (l: Legend, base: string) => `${base.split('#')[0]}#legend=${encodeLegend(l)}`;
+export const legendUrl = (l: Legend, base: string) => `${base.split(/[?#]/)[0]}#legend=${encodeLegend(l)}`;
 
 export function legendTokenFromHash(hash: string): string | null {
   const m = /^#legend=(.*)$/.exec(hash);
