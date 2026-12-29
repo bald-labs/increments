@@ -71,7 +71,8 @@ for (;;) {
   if (mouse) { await page.mouse.move(size.width * 0.62, size.height * 0.62, { steps: 5 }); await page.mouse.down(); } else await page.keyboard.down('Space');
   await page.waitForFunction(([a, n]) => { const g = window.sword.game.state; return g.run.strain >= a || g.stats.heaves > n || g.phase !== 'heave'; }, [aim, before], { polling: 'raf' }).catch(() => {});
   if (mouse) await page.mouse.up(); else await page.keyboard.up('Space');
-  if (s.hype >= 1 && !firstSync) { firstSync = true; say('first synced yank attempted'); if (arg('shots', false)) { await page.waitForTimeout(180); await page.screenshot({ path: `${out}/sync.png` }); } }
+  if (s.hype >= 1) say(`everyone pulls (act ${s.act}, run ${s.runs})`);
+  if (s.hype >= 1 && !firstSync) { firstSync = true; if (arg('shots', false)) { await page.waitForTimeout(180); await page.screenshot({ path: `${out}/sync.png` }); } }
 }
 const end = await st(); say(`END act ${end.act} ${(end.inches / 12).toFixed(1)} ft phase ${end.phase} runs ${end.runs}`);
 if (end.phase === 'done') { await page.waitForSelector('.finish', { timeout: 40000 }); await page.waitForTimeout(1500); await page.screenshot({ path: `${out}/finish.png` }); say(await page.textContent('.finish h2')); await page.hover('.copy'); await page.waitForTimeout(400); await page.click('.copy'); await page.waitForTimeout(1200); writeFileSync(`${out}/link.txt`, await page.inputValue('.link')); }

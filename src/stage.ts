@@ -151,7 +151,7 @@ export class Stage {
     if (p) this.say(pick(lines), clamp(p.x, -edge, edge), p.y - 150, dur);
   }
   private pop(text: string, x: number, y: number, size: number, col: string, dur = 1.1) {
-    if (this.legendMode) { if (text.startsWith('HOT!')) return; y = Math.max(y, -330); if (x < 0) x -= 170; }
+    if (this.legendMode) { if (text.startsWith('HOT!')) return; y = Math.max(y, -360); if (x < 0) x -= 170; }
     this.pops = this.pops.filter((p) => Math.abs(p.x - x) > 190 || Math.abs(p.y - y) > 75);
     this.pops.push({ text, x, y, t: 0, dur, size, col, rot: (Math.random() - 0.5) * 0.14 });
   }
@@ -248,7 +248,7 @@ export class Stage {
   private onSync(size: number) {
     const { snd, game } = this;
     this.rays = 1; this.joy = 1; this.honk = 1;
-    this.pop('ALL TOGETHER!', 0, -500, 92, C.gold, 1.7);
+    this.pop('ALL TOGETHER!', 70, -425, 92, C.gold, 1.7);
     snd.cheer(clamp(size + 0.35)); snd.crumble(); snd.fanfare(false);
     if (game.haulLevel > 0) { snd.moo(0.1); snd.grunt(); }
     if (game.level('treb') > 0) this.flingArm();
